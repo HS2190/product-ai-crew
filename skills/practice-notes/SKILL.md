@@ -36,8 +36,8 @@ sources.md    출처 장부 (어디서 무엇을 반영했는지)
 | 주제 | 파일 | 주로 읽는 역할 |
 |---|---|---|
 | 크기 · 단위 (1배수 · DP · PT · SP · 4 · 8 단위 · 큰 글자 · 안전 영역) | [topics/size-units.md](topics/size-units.md) | 디자이너 · Engineer |
-| 글자 (글자 단계 · 위계 · 글꼴 · 긴 문구 · 번역 길이) | [topics/typography.md](topics/typography.md) | 디자이너 · UX 라이터 |
-| 상태 설계 (버튼 · 입력 · 로딩 · 빈 상태 · 오류 · 끝값) | [topics/states.md](topics/states.md) | 전 역할 |
+| 글자 (글자 단계 · 위계 · 글꼴 · 긴 문구 · 번역 길이 · 오른쪽에서 왼쪽 언어) | [topics/typography.md](topics/typography.md) | 디자이너 · UX 라이터 |
+| 상태 설계 (버튼 · 입력 · 동의 항목 · 로딩 · 빈 상태 · 오류 · 끝값) | [topics/states.md](topics/states.md) | 전 역할 |
 | 흐름 · 구조 (목적 · 시작점 · 뎁스 · 메뉴 · 기능 판단 · 우선순위 · 고를 이유 · 경쟁 비교 · 지표 해석) | [topics/flows.md](topics/flows.md) | 기획자 · 디자이너 · Researcher · PM |
 | 컴포넌트 이름사전 (이름 · 동작 · 문서에 남길 것 · 상태 레이어 · 토큰 단계) | [topics/components.md](topics/components.md) | 디자이너 · Engineer |
 | 플랫폼 (웹 · 앱 · 네이티브 · 웹뷰 · PWA · iOS와 안드로이드) | [topics/platforms.md](topics/platforms.md) | 기획자 · 디자이너 · QA |
