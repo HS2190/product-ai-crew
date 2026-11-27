@@ -40,7 +40,7 @@ sources.md    출처 장부 (어디서 무엇을 반영했는지)
 | 상태 설계 (버튼 · 입력 · 동의 항목 · 로딩 · 빈 상태 · 오류 · 끝값) | [topics/states.md](topics/states.md) | 전 역할 |
 | 흐름 · 구조 (목적 · 시작점 · 뎁스 · 메뉴 · 기능 판단 · 우선순위 · 고를 이유 · 경쟁 비교 · 지표 해석) | [topics/flows.md](topics/flows.md) | 기획자 · 디자이너 · Researcher · PM |
 | 컴포넌트 이름사전 (이름 · 동작 · 문서에 남길 것 · 상태 레이어 · 토큰 단계) | [topics/components.md](topics/components.md) | 디자이너 · Engineer |
-| 플랫폼 (웹 · 앱 · 네이티브 · 웹뷰 · PWA · iOS와 안드로이드) | [topics/platforms.md](topics/platforms.md) | 기획자 · 디자이너 · QA |
+| 플랫폼 (웹 · 앱 · 네이티브 · 웹뷰 · PWA · iOS와 안드로이드 · 기기 권한) | [topics/platforms.md](topics/platforms.md) | 기획자 · 디자이너 · QA |
 | API · HTTP · 캐시 (상태 코드 · JSON · 화면 vs 서버) | [topics/api-http.md](topics/api-http.md) | Engineer · QA |
 | 테스트 설계 · 종류 (경계값 · 동등 분할 · 결정 테이블 · 상태 전이 · 단위 · 통합 · E2E · 스모크 · 새니티 · 회귀 · 테스트 프로세스 · 테스트 원칙 · 테스트 환경 · 테스트 지표) | [topics/testing.md](topics/testing.md) | QA · 기획자 · Reviewer |
 
