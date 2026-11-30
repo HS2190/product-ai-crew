@@ -139,7 +139,7 @@
 | **portfolio-review** | Conduct a hiring-manager-perspective review of a design portfolio from a URL or PDF. |  | `skills/portfolio-review` |
 | **ppt-master** | AI-driven multi-format SVG content generation system. |  | `skills/ppt-master` |
 | **pptx** | Use this skill any time a .pptx file is involved in any way — as input, output, or both. |  | `skills/pptx` |
-| **practice-notes** | 크루 실무 지식 모음 — 역할별 체크리스트(기획 · UX 라이팅 · 디자인 · 구현 · QA · 검수에서 실제로 자주 깨지는 지점)와 주제별 개념 문서(크기 · 단위, 글자, 상태 설계, 흐름 · 구조, 컴포넌트 이름사전, 플랫폼, API · HTTP · 캐시, 테스트 설계 · 종류). |  | `skills/practice-notes` |
+| **practice-notes** | 크루 실무 지식 모음 — 역할별 체크리스트(리서치 · 기획 · UX 라이팅 · 디자인 · 구현 · QA · 검수에서 실제로 자주 깨지는 지점)와 주제별 개념 문서(크기 · 단위, 글자, 상태 설계, 흐름 · 구조, 컴포넌트 이름사전, 플랫폼, API · HTTP · 캐시, 테스트 설계 · 종류). |  | `skills/practice-notes` |
 | **presentation** | Presentation expert for slide structure, storytelling, visual design, and audience engagement |  | `skills/presentation` |
 | **presentation-deck** | Structure compelling design presentations for stakeholders, reviews, and showcases. | ● | `skills/presentation-deck` |
 | **presentation-design** | This skill should be used when the user asks to "design a presentation", "structure presentation content", "improve presentation flow", "create presentation ou… |  | `skills/presentation-design` |
