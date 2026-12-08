@@ -78,7 +78,7 @@ Figma · FigJam 그림이 필요하면 메인 세션이 md를 보고 그린다(�
 
 ### 5 디자이너 (`agents/designer/CLAUDE.md`)
 
-**입력**: `screen_plan` · `feature_spec` · `copy_sheet` · `platform` · `brand_direction` · `design_skill` · `figma_link` · `shots_dir`
+**입력**: `screen_plan` · `feature_spec` · `prd_path` · `open_items` · `copy_sheet` · `platform` · `brand_direction` · `design_skill` · `figma_link` · `shots_dir`
 
 | 산출물 | 경로 |
 |-------|------|

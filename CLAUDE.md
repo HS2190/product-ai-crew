@@ -20,7 +20,7 @@
 | 3 | 기획자 | prd_path, feature_list, platform | screen_plan(md), feature_spec(md), platform, open_items(`open-items.md`, 없으면 「없음」) | 서브 |
 | 4 | UX 라이터 | screen_plan, feature_spec, brand_direction (WRITE 정비: shots_dir · 기존 copy_sheet) | writing_guide, copy_sheet(파일 1개, 화면별 절) | 서브 |
 | 5a | Figma 링크 · 디자인 시스템 확정 | — | figma_link(스킵이면 비움, session.md에 `figma: 스킵` 기록), design_skill | 메인 |
-| 5 | 디자이너 | screen_plan, feature_spec, copy_sheet, brand_direction, platform, design_skill, figma_link(있을 때), shots_dir | design_spec, component_spec, figma_draw_plan(figma_link 있을 때) | 서브 |
+| 5 | 디자이너 | screen_plan, feature_spec, prd_path(있을 때), open_items, copy_sheet, brand_direction, platform, design_skill, figma_link(있을 때), shots_dir | design_spec, component_spec, figma_draw_plan(figma_link 있을 때) | 서브 |
 | 5b | Figma 그리기 · 캡처 | figma_draw_plan | figma_url(실제 그린 노드 링크), `designer/review-shots/*.png` | 메인 |
 | 5c | 가상 사용자 점검 (판정 없음, FULL) | figma_url, persona_path | `feedback-sim/` | 메인 |
 | 6 | Engineer | design_spec, component_spec, copy_sheet, platform, tech_stack(0단계 확인값), shots_dir, (재작업 시) bug_report | code_path, build_status=pass(fail이면 blocked), implementation_notes, run_command | 서브 |

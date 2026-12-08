@@ -39,7 +39,7 @@
 
 ### 5 디자이너 (`agents/designer/CLAUDE.md`)
 
-**입력**: `screen_plan` · `feature_spec` · `platform` · `brand_direction` · `copy_sheet`(있을 때) · `design_skill` · `figma_link` · `shots_dir`
+**입력**: `screen_plan` · `feature_spec` · `prd_path`(있을 때) · `open_items`(있을 때) · `platform` · `brand_direction` · `copy_sheet`(있을 때) · `design_skill` · `figma_link` · `shots_dir`
 
 | 산출물 | 경로 |
 |-------|------|
