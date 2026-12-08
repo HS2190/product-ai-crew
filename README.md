@@ -114,6 +114,8 @@ claude
 3. `conventions.md`의 「고정 디자인 시스템」에 스킬 경로 · Figma 라이브러리 · 핸드오프 주석 규칙을 적는다.
 4. 작업을 시작할 때 회사명을 알려 주면(또는 오케스트레이터가 물으면) 그 회사의 규칙 · 결정이 모든 에이전트에 자동으로 들어간다.
 
+예시: 개인 작업(`company: personal`)은 `companies/personal/conventions.md`에 아이리스(`skills/iris-design-system`)를 고정 디자인 시스템으로 적어 두었다. 스킬은 `SKILL.md`(쓰는 순서) · `catalog.md`(컴포넌트 · 아이콘 · 토큰 목록) · `selection-guide.md`(같은 일을 하는 부품 중 무엇을 쓰나) 세 파일로 나눈다. 디자인 원칙처럼 회사와 상관없는 기준은 `designer-profile.md`의 「디자인 원칙」에 둔다.
+
 ---
 
 ## 회사 · 팀 버전 만들기 (코어 받아 쓰기)

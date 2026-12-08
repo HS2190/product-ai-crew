@@ -2,7 +2,7 @@
 
 > 이 파일은 `scripts/build-skill-index.py`가 생성한다. 직접 수정하지 말 것.
 
-> 스킬 143개 · 플러그인 스킬 19개
+> 스킬 144개 · 플러그인 스킬 19개
 
 
 스킬을 고를 때는 이 인덱스에서 후보를 좁힌 뒤 **선택한 스킬의 SKILL.md만** 연다.
@@ -88,7 +88,7 @@
 | **stitch-design-taste** | Semantic Design System Skill for Google Stitch. |  | `skills/ui/stitch-design-taste` |
 | **swiftui-pro** | Comprehensively reviews SwiftUI code for best practices on modern APIs, maintainability, and performance. |  | `skills/ui/swiftui-pro` |
 
-## 최상위 (68개)
+## 최상위 (69개)
 
 | 스킬 | 설명 | 자동 | 경로 |
 |---|---|:--:|---|
@@ -133,6 +133,7 @@
 | **impeccable** | Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwis… | ● | `skills/impeccable` |
 | **improve-animations** | Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other ag… |  | `skills/improve-animations` |
 | **industrial-brutalist-ui** | Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. | ● | `skills/industrial-brutalist-ui` |
+| **iris-design-system** | 아이리스(Iris) 디자인 시스템 — 개인 작업 · 채용 과제처럼 회사 디자인 시스템이 없는 화면을 그릴 때 쓰는 기본 디자인 시스템. |  | `skills/iris-design-system` |
 | **lieflat-charts** | 一套模板驱动的数据可视化与报告生成 skill，既能严格从 Lupi、Basics、Glance、Maps 与 Interactive gallery 的真实实现生成 HTML 图表，也能从 12 套中英文整页报告模板生成可发布的 HTML 报告；以 Mono 为保底，能按数据语义自动选择内置彩色预设，也支持用户明确… |  | `skills/lieflat-charts` |
 | **minimalist-ui** | Clean editorial-style interfaces. | ● | `skills/minimalist-ui` |
 | **pick-ui-library** | Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, … |  | `skills/pick-ui-library` |
