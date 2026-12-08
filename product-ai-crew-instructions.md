@@ -109,7 +109,7 @@ reviewer: codex                 # codex | claude. codex가 없으면 자동으�
    2) 없으면 회사 conventions 「고정 디자인 시스템」의 기본값 (프로젝트별 예외가 적혀 있으면 그 예외)
    3) 둘 다 없으면 `none` → 5a에서 고른다
 6. **선행 조건 확인** (계약표 0단계)
-7. **단계 실행**: 계약표 순서대로 호출 → 존재 게이트 → 검수 → session.md 갱신. 기억할 만한 결정 · 선호가 나오면 기억 제안.
+7. **단계 실행**: 계약표 순서대로 호출 → 존재 게이트 → 검수 → session.md 갱신. 기억할 만한 결정 · 선호나 다음 작업에도 해당할 사용자 지적 · 반려가 나오면 후보로 모았다가 진행 · 완료 보고에서 묶어 제안한다(`workspace/_memory/README.md` 「쓰기」).
 8. **완료 보고** 후 `status: complete`
 
 ---
@@ -185,7 +185,7 @@ python3 scripts/review.py --project "[프로젝트]" --stage [단계] \
 
 ### 판정 처리
 
-- **어떤 판정이든 verdict와 근거(review_notes)를 사용자에게 보여 준다.** `pass`도 예외가 아니다. **사용자 판단이 검수보다 우선한다.** 사용자가 뒤집으면 session.md에 `pass(사용자 revise 지시)`처럼 남긴다.
+- **어떤 판정이든 verdict와 근거(review_notes)를 사용자에게 보여 준다.** `pass`도 예외가 아니다. **사용자 판단이 검수보다 우선한다.** 사용자가 뒤집으면 session.md에 `pass(사용자 revise 지시)`처럼 남기고, 그 이유가 다음 작업에도 해당하면 기억 후보로 모은다(`workspace/_memory/README.md` 「쓰기」).
 - `pass` → session.md 갱신 후 다음 단계. 남은 약점 중 `[놓친 차단]`은 다음 단계 input에 '반드시 처리할 것'으로 넘기고(그 단계에서 고칠 수 없는 상류 문제면 사용자에게 보여 준다), 완료 보고 「남은 것」에도 적는다.
 - `revise` → 검수 파일을 `review_notes`로 넘겨 같은 단계를 다시 호출 → 「횟수」 +1 → 다시 게이트 → 검수.
 - `rollback` → session.md 「횟수」의 그 대상 rollback을 바로 +1 하고 log.md에 경위를 남긴 뒤, `rollback_reason`과 함께 `rollback_to` 상류를 다시 호출하고 거기서부터 하류로 다시 진행(중간 단계는 영향받은 부분만). 되돌리기 전에 알린다:
