@@ -20,7 +20,7 @@
 | 3 | 기획자 | prd_path, feature_list, platform | screen_plan(md), feature_spec(md), platform, open_items(`open-items.md`, 없으면 「없음」) | 서브 |
 | 4 | UX 라이터 | screen_plan, feature_spec, brand_direction (WRITE 정비: shots_dir · 기존 copy_sheet) | writing_guide, copy_sheet(파일 1개, 화면별 절) | 서브 |
 | 5a | Figma 링크 · 디자인 시스템 확정 | — | figma_link(스킵이면 비움, session.md에 `figma: 스킵` 기록), design_skill | 메인 |
-| 5 | 디자이너 | screen_plan, feature_spec, prd_path(있을 때), open_items, copy_sheet, brand_direction, platform, design_skill, figma_link(있을 때), shots_dir | design_spec, component_spec, figma_draw_plan(figma_link 있을 때) | 서브 |
+| 5 | 디자이너 | screen_plan, feature_spec, prd_path(있을 때), open_items, copy_sheet, brand_direction, platform, design_skill, figma_link(있을 때), templates(맞는 줄, 있을 때), shots_dir | design_spec, component_spec, figma_draw_plan(figma_link 있을 때) | 서브 |
 | 5b | Figma 그리기 · 캡처 | figma_draw_plan | figma_url(실제 그린 노드 링크), `designer/review-shots/*.png` | 메인 |
 | 5c | 가상 사용자 점검 (판정 없음, FULL) | figma_url, persona_path | `feedback-sim/` | 메인 |
 | 6 | Engineer | design_spec, component_spec, copy_sheet, platform, tech_stack(0단계 확인값), shots_dir, (재작업 시) bug_report | code_path, build_status=pass(fail이면 blocked), implementation_notes, run_command | 서브 |
@@ -117,10 +117,12 @@ review_notes:   [재작업일 때 직전 검수 파일 경로]
 ### 메인 세션 단계 (5a · 5b · 5c)
 
 - **5a Figma 링크 · 디자인 시스템**: 디자이너 호출 직전에 한 번 묻는다(링크를 먼저 묻고, 스킬 추천은 그다음 순서로. 추천은 기획 분석을 보여 줘야 해서 따로 묻는다). "디자인을 받을 Figma 페이지 링크를 주세요. (Figma로 받지 않으려면 '스킵')" 링크 → `figma_link`. 스킵 · MCP 미연결 → 마크다운 스펙만.
+  - **승인 화면 목록**: `companies/[회사]/templates.md`(있으면)에서 맞는 줄을 골라 메인 세션이 열어 확인하고, 줄과 PNG 경로를 짝지어 `templates`로 넘긴다. 열린 게 없으면 `templates: 없음 (사유)`. 절차 · 예외는 `workspace/_memory/README.md` 「승인 화면 목록」.
   - `design_system`이 `none`이 아니면 그 스킬을 `design_skill`로 바로 쓴다(진행 보고에 "적용 디자인 시스템: [스킬]"). 보조 스킬을 더 쓸 때만 승인을 받는다.
   - `none`이면 디자이너를 「추천만」 작업으로 먼저 호출한다. `needs_input`으로 돌아온 추천(1순위 + 대안, 기획의 구체적 특징에 근거)을 보여 주고 **사용자가 고를 때까지 멈춘다.** 고른 스킬을 `design_system`에 적고 본작업에 강제 적용한다(자체 토큰 0부터 금지).
 - **5b Figma 그리기 · 캡처**: `figma_draw_plan`대로 Variables → 컴포넌트 + Variant → 화면을 그린다(오토레이아웃 · 시멘틱 네이밍 · 토큰 참조). 회사 conventions에 컴포넌트 · 핸드오프 라이브러리가 있으면 import해 쓰고, import가 안 되면 비슷한 모양을 직접 그리지 말고 알린다. 흐름 섹션(정상 / 예외) · 화면 번호 · 설명을 붙인다(Timestamp가 있으면 작업일). 호출 한도가 걱정되면 핵심 흐름부터. 끝나면 `figma_url`을 채우고 핵심 화면을 `designer/review-shots/`에 PNG로 저장한다(Codex는 Figma를 못 본다).
 - **5c 가상 사용자 점검** (FULL, 판정 없음): `user-voice-sim` 스킬로 핵심 과업 흐름 3~5장을 페르소나별로 인터뷰한다(기본 Claude · Codex 두 모델, 지정하면 그 모델만). figma_url이 없거나 스킬이 없으면 생략하고 사유만 보고. 신뢰도 높음(두 모델 모두 같은 곳에서 막힘)만 수정 제안으로 보여 주고, 승인한 것만 원인별로 넘긴다(문구 → UX 라이터 그 줄만 → 디자이너 반영 / 배치 → 디자이너). 1회로 끝낸다.
+- 사용자가 화면을 승인하면(Figma · 로컬 모두) 승인 화면 목록의 추가 · 교체를 따로 묻는다(`workspace/_memory/README.md` 「승인 화면 목록」).
 - 디자이너가 design_spec 「문구 조정 요청」을 냈으면 UX 라이터에게 그 줄만 다시 다듬게 한 뒤 디자이너가 반영한다.
 
 ### QA ↔ Engineer
@@ -143,7 +145,7 @@ python3 scripts/review.py --project "[프로젝트]" --stage [단계] \
 ```
 
 - `--ref`에는 상류 산출물과 함께 `memory_context` 파일(개인 프로파일 · 회사 decisions · conventions) 전부를 넣는다.
-- `--image`는 디자이너 단계에서 그린 화면이 있을 때만, `--prev`는 재검수일 때만 붙인다. Engineer면 `code_path`와 빌드 로그, QA면 `test_cases` · `qa_report` · `qa/evidence/`를 `--target`에 넣는다.
+- `--image`(디자이너 단계): 결과 PNG(`designer/review-shots/*.png`)는 그린 화면이 있을 때, 승인 화면 PNG(`_shots/designer/template-*.png`)는 `templates`를 넘겼을 때 각각 `--image`로 붙인다. 둘 다 없으면 `--image` 없이. 승인 화면을 붙였으면 `--note`에 첨부 순서대로 역할을 적는다(예: "1~3 = 결과, 4 = 승인 화면 · 상담 목록 줄, 5 = 승인 화면 · 설정 루트 줄"). 결과 PNG가 없어도 승인 화면마다 번호와 줄을 적고 "결과 PNG 없음 (Figma 스킵)"을 붙인다. `--prev`는 재검수일 때만 붙인다. Engineer면 `code_path`와 빌드 로그, QA면 `test_cases` · `qa_report` · `qa/evidence/`를 `--target`에 넣는다.
 - `--revision` = 이 산출물이 revise를 받아 **다시 작업한 횟수**(첫 검수 0, 첫 재작업 뒤 1, 두 번째 재작업 뒤 2 → 여기서 또 revise면 escalate). `--rollbacks`는 session.md 「횟수」 표의 대상별 값. **둘 다 매번 넘긴다**(빠지면 상한이 동작하지 않는다).
 - 결과는 `[프로젝트]/reviews/[단계]-[NN].md`에 번호가 자동으로 붙어 쌓인다. 마지막 줄 JSON(`verdict` · `review_file` · `rollback_to` · `capped` · `format_ok`)으로 처리한다. 상한에 걸리면 스크립트가 escalate로 바꿔 준다.
 - 종료 코드: 2 인자 · 파일 오류(고쳐서 다시) · 3 Codex를 안 씀(미설치 또는 `reviewer: claude`) → 기준 문서대로 메인 세션이 직접 검수해 같은 형식으로 저장하고 맨 위에 `검수 모델: Claude (같은 모델 검수)`. 이때 상한(revise 2 · 대상별 rollback 2)은 메인 세션이 같은 기준으로 직접 적용한다 · 4 Codex 실패 → 1회 재실행, 또 실패하면 escalate · 5 형식 깨짐 → 1회 재실행, 또 깨지면 원문을 첨부해 escalate.

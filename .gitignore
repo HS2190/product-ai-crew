@@ -70,3 +70,8 @@ skills/visualize/
 skills/web-design/
 skills/write-swift/
 skills/INDEX.md/
+
+# 승인 화면 목록 실데이터(회사 · 제품 · 화면 이름 · 위치)와 승인 화면 캡처. 공개판에는 양식만
+workspace/_memory/companies/*/templates.md
+!workspace/_memory/companies/_template/templates.md
+**/_shots/designer/template-*.png

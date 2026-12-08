@@ -53,7 +53,7 @@ reviewer: codex                 # codex | claude. codex가 없으면 자동으�
 | 3 | 기획자 | prd_path, feature_list, platform | screen_plan(md), feature_spec(md), platform, open_items(`open-items.md`, 없으면 「없음」) | 서브 |
 | 4 | UX 라이터 | screen_plan, feature_spec, brand_direction (WRITE 정비: shots_dir · 기존 copy_sheet) | writing_guide, copy_sheet(파일 1개, 화면별 절) | 서브 |
 | 5a | Figma 링크 · 디자인 시스템 확정 | — | figma_link(스킵이면 비움, session.md에 `figma: 스킵` 기록), design_skill | 메인 |
-| 5 | 디자이너 | screen_plan, feature_spec, prd_path(있을 때), open_items, copy_sheet, brand_direction, platform, design_skill, figma_link(있을 때), shots_dir | design_spec, component_spec, figma_draw_plan(figma_link 있을 때) | 서브 |
+| 5 | 디자이너 | screen_plan, feature_spec, prd_path(있을 때), open_items, copy_sheet, brand_direction, platform, design_skill, figma_link(있을 때), templates(맞는 줄, 있을 때), shots_dir | design_spec, component_spec, figma_draw_plan(figma_link 있을 때) | 서브 |
 | 5b | Figma 그리기 · 캡처 | figma_draw_plan | figma_url(실제 그린 노드 링크), `designer/review-shots/*.png` | 메인 |
 | 5c | 가상 사용자 점검 (판정 없음, FULL) | figma_url, persona_path | `feedback-sim/` | 메인 |
 | 6 | Engineer | design_spec, component_spec, copy_sheet, platform, tech_stack(0단계 확인값), shots_dir, (재작업 시) bug_report | code_path, build_status=pass(fail이면 blocked), implementation_notes, run_command | 서브 |
@@ -150,10 +150,12 @@ review_notes:   [재작업일 때 직전 검수 파일 경로]
 ### 메인 세션 단계 (5a · 5b · 5c)
 
 - **5a Figma 링크 · 디자인 시스템**: 디자이너 호출 직전에 한 번 묻는다(링크를 먼저 묻고, 스킬 추천은 그다음 순서로. 추천은 기획 분석을 보여 줘야 해서 따로 묻는다). "디자인을 받을 Figma 페이지 링크를 주세요. (Figma로 받지 않으려면 '스킵')" 링크 → `figma_link`. 스킵 · MCP 미연결 → 마크다운 스펙만.
+  - **승인 화면 목록**: `companies/[회사]/templates.md`(있으면)에서 맞는 줄을 골라 메인 세션이 열어 확인하고, 줄과 PNG 경로를 짝지어 `templates`로 넘긴다. 열린 게 없으면 `templates: 없음 (사유)`. 절차 · 예외는 `workspace/_memory/README.md` 「승인 화면 목록」.
   - `design_system`이 `none`이 아니면 그 스킬을 `design_skill`로 바로 쓴다(진행 보고에 "적용 디자인 시스템: [스킬]"). 보조 스킬을 더 쓸 때만 승인을 받는다.
   - `none`이면 디자이너를 「추천만」 작업으로 먼저 호출한다. `needs_input`으로 돌아온 추천(1순위 + 대안, 기획의 구체적 특징에 근거)을 보여 주고 **사용자가 고를 때까지 멈춘다.** 고른 스킬을 `design_system`에 적고 본작업에 강제 적용한다(자체 토큰 0부터 금지).
 - **5b Figma 그리기 · 캡처**: `figma_draw_plan`대로 Variables → 컴포넌트 + Variant → 화면을 그린다(오토레이아웃 · 시멘틱 네이밍 · 토큰 참조). 회사 conventions에 컴포넌트 · 핸드오프 라이브러리가 있으면 import해 쓰고, import가 안 되면 비슷한 모양을 직접 그리지 말고 알린다. 흐름 섹션(정상 / 예외) · 화면 번호 · 설명을 붙인다(Timestamp가 있으면 작업일). 호출 한도가 걱정되면 핵심 흐름부터. 끝나면 `figma_url`을 채우고 핵심 화면을 `designer/review-shots/`에 PNG로 저장한다(Codex는 Figma를 못 본다).
 - **5c 가상 사용자 점검** (FULL, 판정 없음): `user-voice-sim` 스킬로 핵심 과업 흐름 3~5장을 페르소나별로 인터뷰한다(기본 Claude · Codex 두 모델, 지정하면 그 모델만). figma_url이 없거나 스킬이 없으면 생략하고 사유만 보고. 신뢰도 높음(두 모델 모두 같은 곳에서 막힘)만 수정 제안으로 보여 주고, 승인한 것만 원인별로 넘긴다(문구 → UX 라이터 그 줄만 → 디자이너 반영 / 배치 → 디자이너). 1회로 끝낸다.
+- 사용자가 화면을 승인하면(Figma · 로컬 모두) 승인 화면 목록의 추가 · 교체를 따로 묻는다(`workspace/_memory/README.md` 「승인 화면 목록」).
 - 디자이너가 design_spec 「문구 조정 요청」을 냈으면 UX 라이터에게 그 줄만 다시 다듬게 한 뒤 디자이너가 반영한다.
 
 ### QA ↔ Engineer
@@ -176,7 +178,7 @@ python3 scripts/review.py --project "[프로젝트]" --stage [단계] \
 ```
 
 - `--ref`에는 상류 산출물과 함께 `memory_context` 파일(개인 프로파일 · 회사 decisions · conventions) 전부를 넣는다.
-- `--image`는 디자이너 단계에서 그린 화면이 있을 때만, `--prev`는 재검수일 때만 붙인다. Engineer면 `code_path`와 빌드 로그, QA면 `test_cases` · `qa_report` · `qa/evidence/`를 `--target`에 넣는다.
+- `--image`(디자이너 단계): 결과 PNG(`designer/review-shots/*.png`)는 그린 화면이 있을 때, 승인 화면 PNG(`_shots/designer/template-*.png`)는 `templates`를 넘겼을 때 각각 `--image`로 붙인다. 둘 다 없으면 `--image` 없이. 승인 화면을 붙였으면 `--note`에 첨부 순서대로 역할을 적는다(예: "1~3 = 결과, 4 = 승인 화면 · 상담 목록 줄, 5 = 승인 화면 · 설정 루트 줄"). 결과 PNG가 없어도 승인 화면마다 번호와 줄을 적고 "결과 PNG 없음 (Figma 스킵)"을 붙인다. `--prev`는 재검수일 때만 붙인다. Engineer면 `code_path`와 빌드 로그, QA면 `test_cases` · `qa_report` · `qa/evidence/`를 `--target`에 넣는다.
 - `--revision` = 이 산출물이 revise를 받아 **다시 작업한 횟수**(첫 검수 0, 첫 재작업 뒤 1, 두 번째 재작업 뒤 2 → 여기서 또 revise면 escalate). `--rollbacks`는 session.md 「횟수」 표의 대상별 값. **둘 다 매번 넘긴다**(빠지면 상한이 동작하지 않는다).
 - 결과는 `[프로젝트]/reviews/[단계]-[NN].md`에 번호가 자동으로 붙어 쌓인다. 마지막 줄 JSON(`verdict` · `review_file` · `rollback_to` · `capped` · `format_ok`)으로 처리한다. 상한에 걸리면 스크립트가 escalate로 바꿔 준다.
 - 종료 코드: 2 인자 · 파일 오류(고쳐서 다시) · 3 Codex를 안 씀(미설치 또는 `reviewer: claude`) → 기준 문서대로 메인 세션이 직접 검수해 같은 형식으로 저장하고 맨 위에 `검수 모델: Claude (같은 모델 검수)`. 이때 상한(revise 2 · 대상별 rollback 2)은 메인 세션이 같은 기준으로 직접 적용한다 · 4 Codex 실패 → 1회 재실행, 또 실패하면 escalate · 5 형식 깨짐 → 1회 재실행, 또 깨지면 원문을 첨부해 escalate.
@@ -1128,6 +1130,10 @@ F-APP-MY-001      프로필 수정
 - `figma_link`: 그릴 Figma 페이지 URL (5a에서 받음, 스킵이면 비움). 디자이너가 직접 열지 않는다
 - `design_system` · `design_skill`: session.md 값과 적용할 디자인 스킬. `none`이고 `design_skill`이 비어 있으면 추천만 하는 호출이다(「디자인 스킬 선택」)
 - `shots_dir`: 메인 세션이 캡처해 둔 기존 화면 PNG 폴더 (있을 때)
+- `templates`: 승인 화면 목록에서 고른 줄과 그 캡처 경로의 짝(`template-01.png = …`), 없으면 `없음 (사유)`. 줄마다 이번 필수 요구 · 동작 · 상태(`feature_spec`과 대조, 후보의 동작은 캡처가 아니라 줄의 「핵심 동작」 칸 기준) · platform · DS · 회사 규칙에 맞는지 먼저 본다. 생김새가 같아도 동작이 다르면(예: 바로 반영 vs 저장 후 반영) 맞지 않는 후보다
+  - 맞는 후보는 거기서 출발해 복제 · 변형하고, `design_spec` 「기획 요구 ↔ 화면 결정」 이유 칸에 출발한 줄을 적는다
+  - 맞지 않는 후보는 무엇이 안 맞는지(어느 요구 · 동작 · 상태가 어떻게 다른지) 구체적으로 적고 넘어간다(원칙 예외가 아니다)
+  - 맞는 후보가 있는데 새로 그려야겠으면 개인 원칙 「있는 것부터」의 예외라서, 기존 승인(session.md · decisions)이 없으면 `needs_input`으로 묻는다
 - 공통 입력(`project_dir` · `persona_path` · `memory_context`)은 _common.md
 
 ## 아웃풋
@@ -1286,7 +1292,7 @@ F-APP-MY-001      프로필 수정
 | 디자인 시스템 일관성 | ✅ / ❌ | |
 | figma_draw_plan 작성 (figma_link 있을 때) | ✅ / ❌ | |
 | Must 흐름마다 예외(오류 · 빈 상태 · 권한 · 로딩) 화면이 1개 이상 있는가 | ✅ / ❌ | 상태 모음에만 두지 않음 |
-| 기존 화면이 있으면(`shots_dir`) 새로 그리지 않고 복제 · 변형했는가 | ✅ / ❌ | |
+| 기존 화면 · 맞는 승인 화면이 있으면(`shots_dir` · `templates`) 새로 그리지 않고 복제 · 변형했는가 | ✅ / ❌ | 안 맞는 후보는 이유, 맞는데 새로 그리면 승인 |
 | DS에 없는 새 요소는 「신규 컴포넌트 후보 · 프로젝트 확장」 표로 따로 모았는가 (요소 · 처리 · 쓰는 화면 · 이유) | ✅ / ❌ | 몰래 섞지 않음 |
 | 필수 요구마다 「기획 요구 ↔ 화면 결정」에 화면 · 상태 · 동작 결정이 짝지어졌는가 | ✅ / ❌ | 풀 수 없으면 혼자 보류하지 않고 needs_input |
 | 개인 프로파일 「디자인 원칙」의 「원칙」을 어긴 곳이 없는가 (회사 conventions · DS가 우선) | ✅ / ❌ | 화면 구조 · 모양 원칙에서 벗어나야 하면 먼저 session.md · decisions의 기존 승인을 보고, 없으면 needs_input, 문장 표기는 고치고 진행 |
@@ -1710,7 +1716,7 @@ code_path / build_status / run_command / screenshots / implementation_notes 반�
 - (Figma 산출 시) **핸드오프 주석**이 붙었는가 — 모든 화면이 흐름 섹션 안에 있고, 흐름마다 정상 · 예외 구분과 사용 상황, 화면마다 번호 · 설명이 있는가. 예외 흐름이 따로 분리됐는가. 회사 핸드오프 규칙이 있으면 그 체크리스트를 지켰는가.
 - 접근성이 챙겨졌는가. 색 외의 단서, 충분한 대비, 터치 영역 등.
 - **문구 시트와 화면 문구가 같은가** (FULL). 임시 문구가 남지 않았는가. 안 맞는 문구는 「문구 조정 요청」으로 올렸는가.
-- **Must 흐름마다 예외 화면이 있는가.** 오류 · 빈 상태 · 권한 · 로딩이 상태 모음에만 있고 흐름 안에 빠지지 않았는가. 기존 화면이 있었으면(`shots_dir`) 새로 그리지 않고 복제 · 변형했는가.
+- **Must 흐름마다 예외 화면이 있는가.** 오류 · 빈 상태 · 권한 · 로딩이 상태 모음에만 있고 흐름 안에 빠지지 않았는가. 기존 화면 · 승인 화면(`shots_dir` · `templates`, 승인 화면 캡처는 결과물과 함께 이미지로 오고 지시문에 구분이 적혀 있다)이 있었으면 새로 그리지 않고 복제 · 변형했는가. 목록에 줄이 있다는 것만으로 새 설계를 반려하지 않는다. 후보가 이번 필수 요구 · 동작 · 상태(`feature_spec`과 대조) · platform · DS · 회사 규칙에 맞는지 확인한다. 모양 · 상태는 캡처로, 동작은 목록 줄의 「핵심 동작」 칸으로 본다. 그 칸이 비어 있으면 동작은 「확인 불가」로 남은 약점에 적고 차단 근거로 쓰지 않는다. 디자이너가 적은 "안 맞는 이유"가 실제 불일치로 확인되면 통과. 이유가 없거나 사실과 다른데(후보가 실제로 맞음) 사용자 승인(session.md · decisions) 없이 새로 그렸으면 개인 원칙 「있는 것부터」 위반으로 본다(디자인 원칙 판정 규칙). 반대로 동작이 다른 후보에서 출발해 그 동작을 그대로 가져왔으면 위의 동작 불일치 `[차단]`이다.
 - **실제 데이터로 깨지는 상태가 표현됐는가** — 가장 긴 텍스트 · 큰 글씨 · 최소 폭, 겹쳐 뜨는 요소(토스트 · 모달 · 바텀 시트)의 동작 노트, 없는 대상 · 서버 오류 안내 화면. (`skills/practice-notes/checklists/designer.md`)
 
 ### UX라이터 검수
@@ -1765,7 +1771,7 @@ python3 scripts/review.py --project "[프로젝트]" --stage [단계] \
   --prev [직전 검수 파일]
 ```
 
-- `--image`는 디자이너 단계(그린 화면이 있을 때)만, `--prev`는 재검수일 때만 붙인다. 셋 다 여러 파일을 한 번에 받는다.
+- `--image`는 디자이너 단계에서만 붙인다. 결과 PNG는 그린 화면이 있을 때, 승인 화면 PNG는 `templates`를 넘겼을 때 각각 붙인다(루트 `CLAUDE.md` 「검수」). 첨부 순서별 역할은 지시문의 `--note`에 있다. `--prev`는 재검수일 때만 붙인다. 셋 다 여러 파일을 한 번에 받는다.
 - `--revision` = 이 산출물이 revise를 받아 **다시 작업한 횟수**(첫 검수 0, 첫 재작업 뒤 검수 1, 두 번째 재작업 뒤 검수 2 → 여기서 또 revise면 escalate).
 - `--revision` · `--rollbacks`는 session.md 「횟수」 표 값을 **매번** 넘긴다(빠지면 상한이 동작하지 않는다). rollback 횟수는 **되돌린 대상(상류) 역할별**로 센다.
 
@@ -2339,7 +2345,7 @@ Figma · FigJam 그림이 필요하면 메인 세션이 md를 보고 그린다(�
 
 #### 5 디자이너 (`agents/designer/CLAUDE.md`)
 
-**입력**: `screen_plan` · `feature_spec` · `prd_path` · `open_items` · `copy_sheet` · `platform` · `brand_direction` · `design_skill` · `figma_link` · `shots_dir`
+**입력**: `screen_plan` · `feature_spec` · `prd_path` · `open_items` · `copy_sheet` · `platform` · `brand_direction` · `design_skill` · `figma_link` · `templates`(있을 때) · `shots_dir`
 
 | 산출물 | 경로 |
 |-------|------|
@@ -2356,7 +2362,7 @@ Figma · FigJam 그림이 필요하면 메인 세션이 md를 보고 그린다(�
 
 **문구 조정 요청**이 있으면 UX라이터가 그 줄만 다시 다듬고 디자이너가 반영한다(`CLAUDE.md` 「메인 세션 단계」 끝 줄). 문구 시트와 Figma 문구는 항상 같아야 한다.
 
-**검수**: 5b가 끝난 뒤 `--stage designer --image designer/review-shots/*.png` (Figma 스킵이면 `--image` 없이) · rollback → ux-writer, planner, pm
+**검수**: 5b가 끝난 뒤 `--stage designer` · `--image`와 `--note`는 `CLAUDE.md` 「검수」(결과 PNG · 승인 화면 PNG 각각의 첨부 조건) · rollback → ux-writer, planner, pm
 
 #### 5b Figma 그리기 · 캡처 (메인, figma_link 받았을 때만)
 
@@ -2549,7 +2555,7 @@ Figma · FigJam 그림이 필요하면 메인 세션이 md를 보고 그린다(�
 
 #### 5 디자이너 (`agents/designer/CLAUDE.md`)
 
-**입력**: `screen_plan` · `feature_spec` · `prd_path`(있을 때) · `open_items`(있을 때) · `platform` · `brand_direction` · `copy_sheet`(있을 때) · `design_skill` · `figma_link` · `shots_dir`
+**입력**: `screen_plan` · `feature_spec` · `prd_path`(있을 때) · `open_items`(있을 때) · `platform` · `brand_direction` · `copy_sheet`(있을 때) · `design_skill` · `figma_link` · `templates`(있을 때) · `shots_dir`
 
 | 산출물 | 경로 |
 |-------|------|
@@ -2564,7 +2570,7 @@ Figma · FigJam 그림이 필요하면 메인 세션이 md를 보고 그린다(�
 - [ ] 컴포넌트 상태 정의 (default · hover(web) · pressed/active · focus · disabled · loading · error) · 디자인 QA 체크리스트 통과
 - [ ] figma_link를 받았으면 figma_draw_plan 작성 후 5b까지
 
-**검수**: 5b가 끝난 뒤 `--stage designer --image designer/review-shots/*.png` (Figma 스킵이면 `--image` 없이) · rollback → planner(3을 돌렸을 때만. 건너뛰었으면 기획안 문제를 escalate)
+**검수**: 5b가 끝난 뒤 `--stage designer` · `--image`와 `--note`는 `CLAUDE.md` 「검수」(결과 PNG · 승인 화면 PNG 각각의 첨부 조건) · rollback → planner(3을 돌렸을 때만. 건너뛰었으면 기획안 문제를 escalate)
 
 #### 5b Figma 그리기 · 캡처 (메인, figma_link 받았을 때만)
 

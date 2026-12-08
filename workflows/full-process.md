@@ -78,7 +78,7 @@ Figma · FigJam 그림이 필요하면 메인 세션이 md를 보고 그린다(�
 
 ### 5 디자이너 (`agents/designer/CLAUDE.md`)
 
-**입력**: `screen_plan` · `feature_spec` · `prd_path` · `open_items` · `copy_sheet` · `platform` · `brand_direction` · `design_skill` · `figma_link` · `shots_dir`
+**입력**: `screen_plan` · `feature_spec` · `prd_path` · `open_items` · `copy_sheet` · `platform` · `brand_direction` · `design_skill` · `figma_link` · `templates`(있을 때) · `shots_dir`
 
 | 산출물 | 경로 |
 |-------|------|
@@ -95,7 +95,7 @@ Figma · FigJam 그림이 필요하면 메인 세션이 md를 보고 그린다(�
 
 **문구 조정 요청**이 있으면 UX라이터가 그 줄만 다시 다듬고 디자이너가 반영한다(`CLAUDE.md` 「메인 세션 단계」 끝 줄). 문구 시트와 Figma 문구는 항상 같아야 한다.
 
-**검수**: 5b가 끝난 뒤 `--stage designer --image designer/review-shots/*.png` (Figma 스킵이면 `--image` 없이) · rollback → ux-writer, planner, pm
+**검수**: 5b가 끝난 뒤 `--stage designer` · `--image`와 `--note`는 `CLAUDE.md` 「검수」(결과 PNG · 승인 화면 PNG 각각의 첨부 조건) · rollback → ux-writer, planner, pm
 
 ### 5b Figma 그리기 · 캡처 (메인, figma_link 받았을 때만)
 

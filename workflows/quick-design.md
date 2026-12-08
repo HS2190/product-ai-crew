@@ -39,7 +39,7 @@
 
 ### 5 디자이너 (`agents/designer/CLAUDE.md`)
 
-**입력**: `screen_plan` · `feature_spec` · `prd_path`(있을 때) · `open_items`(있을 때) · `platform` · `brand_direction` · `copy_sheet`(있을 때) · `design_skill` · `figma_link` · `shots_dir`
+**입력**: `screen_plan` · `feature_spec` · `prd_path`(있을 때) · `open_items`(있을 때) · `platform` · `brand_direction` · `copy_sheet`(있을 때) · `design_skill` · `figma_link` · `templates`(있을 때) · `shots_dir`
 
 | 산출물 | 경로 |
 |-------|------|
@@ -54,7 +54,7 @@
 - [ ] 컴포넌트 상태 정의 (default · hover(web) · pressed/active · focus · disabled · loading · error) · 디자인 QA 체크리스트 통과
 - [ ] figma_link를 받았으면 figma_draw_plan 작성 후 5b까지
 
-**검수**: 5b가 끝난 뒤 `--stage designer --image designer/review-shots/*.png` (Figma 스킵이면 `--image` 없이) · rollback → planner(3을 돌렸을 때만. 건너뛰었으면 기획안 문제를 escalate)
+**검수**: 5b가 끝난 뒤 `--stage designer` · `--image`와 `--note`는 `CLAUDE.md` 「검수」(결과 PNG · 승인 화면 PNG 각각의 첨부 조건) · rollback → planner(3을 돌렸을 때만. 건너뛰었으면 기획안 문제를 escalate)
 
 ### 5b Figma 그리기 · 캡처 (메인, figma_link 받았을 때만)
 
