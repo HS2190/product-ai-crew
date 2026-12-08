@@ -125,7 +125,7 @@ def main():
     cmd = [codex, "exec", "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "-C", project, "-o", out]
     for img in a.image:
         cmd += ["-i", os.path.abspath(img)]
-    cmd.append(prompt)
+    cmd += ["--", prompt]  # -i 는 여러 파일을 받는 옵션이라, 끝 표시 없이 붙이면 지시문까지 이미지로 읽힘
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=LIMIT, stdin=subprocess.DEVNULL)
         err = None if r.returncode == 0 else " / ".join((r.stderr or r.stdout).strip().splitlines()[-3:])
