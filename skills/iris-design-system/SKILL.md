@@ -1,11 +1,11 @@
 ---
 name: iris-design-system
-description: 아이리스(Iris) 디자인 시스템 — 컴포넌트 48종 · 아이콘 72종 · 토큰(색 · 간격 · 모서리 · 글자 · 그림자 · 플랫폼) 카탈로그와 "같은 일을 하는 부품 중 무엇을 쓰나" 선택 가이드. session.md(또는 personal conventions)의 design_system 값이 iris-design-system일 때 디자이너 단계가 적용한다. 크루 밖에서는 사용자가 "아이리스로 그려줘"라고 할 때 사용.
+description: 아이리스(Iris) 디자인 시스템 — 컴포넌트 49종 · 아이콘 72종 · 토큰(색 · 간격 · 모서리 · 글자 · 그림자 · 플랫폼) 카탈로그와 "같은 일을 하는 부품 중 무엇을 쓰나" 선택 가이드. session.md(또는 personal conventions)의 design_system 값이 iris-design-system일 때 디자이너 단계가 적용한다. 크루 밖에서는 사용자가 "아이리스로 그려줘"라고 할 때 사용.
 ---
 
 # iris-design-system — 아이리스 디자인 시스템
 
-사용자가 직접 만든 디자인 시스템. 컴포넌트 규격은 Montage 체계(Variant × Color × Size × State)를 따른다.
+사용자가 직접 만든 디자인 시스템. 색 · 글자 · 이름 체계는 아이리스 자체 규칙이고(2026-12-24 재설계), 컴포넌트 속성은 Style × Tone × Size × State 네 축으로 맞춘다. 글꼴은 Pretendard.
 
 ## 언제 적용되나 (오케스트레이터 「작업 시작 절차 5」 · 「5a」 그대로)
 
@@ -19,7 +19,7 @@ description: 아이리스(Iris) 디자인 시스템 — 컴포넌트 48종 · �
 | 파일 | 내용 | 언제 읽나 |
 |---|---|---|
 | [catalog.md](catalog.md) | 컴포넌트 속성 · 규격, 아이콘, 토큰 값, CSS 변수 이름 | 그리기 전 매번 (어떤 부품 · 토큰이 있는지) |
-| [tokens-semantic.md](tokens-semantic.md) | 색 토큰 73개의 Light · Dark 실제 값 | 색 값 · 대비를 확인할 때 |
+| [tokens-semantic.md](tokens-semantic.md) | 색 토큰 77개의 Light · Dark 실제 값 | 색 값 · 대비를 확인할 때 |
 | [selection-guide.md](selection-guide.md) | 같은 일을 하는 부품 중 무엇을 쓰나, 토큰 쓰는 법, 새 요소가 필요할 때 | 부품을 고를 때 · 검수할 때 |
 
 ## 쓰는 순서
@@ -41,7 +41,7 @@ description: 아이리스(Iris) 디자인 시스템 — 컴포넌트 48종 · �
 
 - 색 `iris/semantic`: 원본은 Light · Dark. 프로젝트에서 톤을 바꿀 때는 그 파일에 모드를 추가한다(예: 주색을 무채색으로 바꾼 모드)
 - 플랫폼 `iris/platform`: Web · iOS · Android. 높이 · 마진 · 안전 영역 · 누름 영역 값은 `catalog.md` 표
-- 원본 글꼴은 Noto Sans KR. 바꿀 때는 프로젝트 파일의 글자 스타일만 바꾼다
+- 원본 글꼴은 Pretendard(글자 스타일 `Iris/…` 15개). 바꿀 때는 프로젝트 파일의 글자 스타일만 바꾼다
 
 ## 이 스킬 밖
 

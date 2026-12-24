@@ -1,81 +1,83 @@
 # 아이리스 색 토큰 값 · `iris/semantic`
 
-> 원본 라이브러리에서 읽은 실제 값(2026-12-08). semantic이 가리키는 `iris/atomic` 값을 풀어 적었다. 퍼센트는 불투명도. 원본이 바뀌면 다시 뽑는다.
+> 원본 라이브러리에서 읽은 실제 값(2026-12-24, 아이리스 자체 색 체계). 괄호는 가리키는 `iris/atomic` 원료 이름, 퍼센트는 불투명도. 원본이 바뀌면 다시 뽑는다.
 
 | 토큰 | Light | Dark |
 |---|---|---|
-| `accent/blue/background` | #236DF6 | #5A93F9 |
-| `accent/blue/foreground` | #1A57C9 | #7AA8FA |
-| `accent/blue/subtle` | #EAF1FE | #061A4A |
-| `accent/green/background` | #3BC12D | #5FD052 |
-| `accent/green/foreground` | #25801C | #5FD052 |
-| `accent/green/subtle` | #E9F8E7 | #0D3A0A |
-| `accent/orange/background` | #FF6641 | #FF8567 |
-| `accent/orange/foreground` | #B8391A | #FF8567 |
-| `accent/orange/subtle` | #FFECE6 | #4A1508 |
-| `accent/red/background` | #E5393D | #EC6367 |
-| `accent/red/foreground` | #C0262A | #EC6367 |
-| `accent/red/subtle` | #FDECEC | #4A0B0B |
-| `accent/teal/background` | #0E7490 | #159BB5 |
-| `accent/teal/foreground` | #0C627A | #22B0C9 |
-| `accent/teal/subtle` | #E0F4F8 | #072E38 |
-| `accent/violet/background` | #7C3AED | #A78BFA |
-| `accent/violet/foreground` | #5B21B6 | #A78BFA |
-| `accent/violet/subtle` | #EDE9FE | #2E1065 |
-| `background/elevated/alternative` | #F7F7F8 | #141415 |
-| `background/elevated/normal` | #FFFFFF | #212225 |
-| `background/normal/alternative` | #F7F7F8 | #0F0F10 |
-| `background/normal/normal` | #FFFFFF | #1B1C1E |
-| `background/status/cautionary` | #FF6641 8% | #FF8567 8% |
-| `background/status/info` | #7C3AED 8% | #A78BFA 8% |
-| `background/status/negative` | #E5393D 8% | #EC6367 8% |
-| `background/status/neutral` | #70737C 8% | #878A93 8% |
-| `background/status/positive` | #3BC12D 8% | #5FD052 8% |
-| `background/transparent/alternative` | #FFFFFF 28% | #212225 61% |
-| `background/transparent/normal` | #FFFFFF 8% | #212225 61% |
-| `fill/alternative` | #70737C 5% | #70737C 12% |
-| `fill/normal` | #70737C 8% | #70737C 22% |
-| `fill/primary` | #EDE9FE | #2E1065 |
-| `fill/strong` | #70737C 16% | #70737C 28% |
-| `interaction/disable` | #F4F4F5 | #2E2F33 |
-| `interaction/focus-ring` | #7C3AED 43% | #A78BFA 43% |
-| `interaction/hover` | #70737C 8% | #70737C 22% |
-| `interaction/inactive` | #989BA2 | #5A5C63 |
-| `interaction/pressed` | #70737C 16% | #70737C 28% |
-| `inverse/background` | #1B1C1E | #FFFFFF |
-| `inverse/label` | #F7F7F8 | #171719 |
-| `inverse/primary` | #A78BFA | #7C3AED |
-| `label/alternative` | #37383C 61% | #AEB0B6 61% |
-| `label/assistive` | #37383C 28% | #AEB0B6 28% |
-| `label/disable` | #37383C 16% | #989BA2 16% |
-| `label/neutral` | #2E2F33 88% | #C2C4C8 88% |
-| `label/normal` | #171719 | #F7F7F8 |
-| `label/primary` | #7C3AED | #A78BFA |
-| `label/strong` | #000000 | #FFFFFF |
-| `line/normal/alternative` | #70737C 8% | #70737C 22% |
-| `line/normal/neutral` | #70737C 16% | #70737C 28% |
-| `line/normal/normal` | #70737C 22% | #70737C 32% |
-| `line/primary/normal` | #7C3AED 28% | #A78BFA 28% |
-| `line/primary/strong` | #7C3AED 43% | #A78BFA 43% |
-| `line/solid/alternative` | #F4F4F5 | #2E2F33 |
-| `line/solid/neutral` | #EAEBEC | #333438 |
-| `line/solid/normal` | #E1E2E4 | #37383C |
-| `line/status/cautionary` | #FF6641 43% | #FF6641 43% |
-| `line/status/info` | #7C3AED 43% | #A78BFA 43% |
-| `line/status/negative` | #E5393D 43% | #E5393D 43% |
-| `line/status/neutral` | #70737C 43% | #878A93 43% |
-| `line/status/positive` | #3BC12D 43% | #3BC12D 43% |
-| `line/strong` | #171719 | #F7F7F8 |
-| `material/dimmer` | #171719 52% | #171719 74% |
-| `primary/heavy` | #5B21B6 | #7C3AED |
-| `primary/normal` | #7C3AED | #A78BFA |
-| `primary/strong` | #6D28D9 | #8B5CF6 |
-| `static/black` | #000000 | #000000 |
-| `static/white` | #FFFFFF | #FFFFFF |
-| `status/cautionary` | #FF6641 | #FF8567 |
-| `status/info` | #7C3AED | #A78BFA |
-| `status/negative` | #E5393D | #EC6367 |
-| `status/neutral` | #70737C | #878A93 |
-| `status/positive` | #3BC12D | #5FD052 |
-
-프로젝트에서 모드를 추가했으면(예: 주색을 무채색으로 바꾼 모드) 그 값은 프로젝트 파일 기준으로 따로 확인한다.
+| `brand/dark` | #5031D7 (violet/700) | #7E7BFE (violet/500) |
+| `brand/darker` | #3D1DAD (violet/800) | #6551F8 (violet/600) |
+| `brand/default` | #6551F8 (violet/600) | #999CFE (violet/400) |
+| `text/brand` | #6551F8 (violet/600) | #999CFE (violet/400) |
+| `text/default` | #151618 (gray/950) | #F9FAFE (gray/50) |
+| `text/disabled` | #B6B7BD (gray/400) | #54555A (gray/700) |
+| `text/hint` | #919298 (gray/500) | #919298 (gray/500) |
+| `text/secondary` | #54555A (gray/700) | #E5E6EA (gray/200) |
+| `text/strong` | #000000 (common/0) | #FFFFFF (common/100) |
+| `text/tertiary` | #707177 (gray/600) | #B6B7BD (gray/400) |
+| `surface/default` | #FFFFFF (common/100) | #151618 (gray/950) |
+| `surface/glass` | #FFFFFF 8% (common/100a8) | #25262B 64% (gray/900a64) |
+| `surface/glass-subtle` | #FFFFFF 32% (common/100a32) | #25262B 64% (gray/900a64) |
+| `surface/raised` | #FFFFFF (common/100) | #25262B (gray/900) |
+| `surface/raised-subtle` | #F9FAFE (gray/50) | #0C0C0E (gray/980) |
+| `surface/subtle` | #F9FAFE (gray/50) | #0C0C0E (gray/980) |
+| `border/brand` | #6551F8 32% (violet/600a32) | #999CFE 32% (violet/400a32) |
+| `border/brand-dark` | #6551F8 48% (violet/600a48) | #999CFE 48% (violet/400a48) |
+| `border/contrast` | #151618 (gray/950) | #F9FAFE (gray/50) |
+| `border/default` | #E5E6EA (gray/200) | #54555A (gray/700) |
+| `border/strong` | #F3F3F7 (gray/100) | #3C3D42 (gray/800) |
+| `border/subtle` | #F9FAFE (gray/50) | #25262B (gray/900) |
+| `border/translucent/default` | #919298 24% (gray/500a24) | #919298 32% (gray/500a32) |
+| `border/translucent/hover` | #919298 48% (gray/500a48) | #919298 48% (gray/500a48) |
+| `border/translucent/strong` | #919298 16% (gray/500a16) | #919298 24% (gray/500a24) |
+| `border/translucent/subtle` | #919298 8% (gray/500a8) | #919298 16% (gray/500a16) |
+| `fill/brand` | #E9EBFF (violet/100) | #999CFE 16% (violet/400a16) |
+| `fill/default` | #919298 8% (gray/500a8) | #919298 24% (gray/500a24) |
+| `fill/strong` | #919298 16% (gray/500a16) | #919298 32% (gray/500a32) |
+| `fill/subtle` | #919298 4% (gray/500a4) | #919298 12% (gray/500a12) |
+| `feedback/danger/border` | #D02C32 48% (red/600a48) | #F87E77 48% (red/400a48) |
+| `feedback/danger/dark` | #AD001A (red/700) | #E65B56 (red/500) |
+| `feedback/danger/darker` | #860011 (red/800) | #D02C32 (red/600) |
+| `feedback/danger/default` | #D02C32 (red/600) | #F87E77 (red/400) |
+| `feedback/danger/surface` | #FEE7E4 (red/100) | #F87E77 16% (red/400a16) |
+| `feedback/info/border` | #6551F8 48% (violet/600a48) | #999CFE 48% (violet/400a48) |
+| `feedback/info/default` | #6551F8 (violet/600) | #999CFE (violet/400) |
+| `feedback/info/surface` | #E9EBFF (violet/100) | #999CFE 16% (violet/400a16) |
+| `feedback/neutral/border` | #919298 48% (gray/500a48) | #919298 48% (gray/500a48) |
+| `feedback/neutral/default` | #919298 (gray/500) | #919298 (gray/500) |
+| `feedback/neutral/surface` | #F3F3F7 (gray/100) | #919298 16% (gray/500a16) |
+| `feedback/success/border` | #038844 48% (green/600a48) | #66BE81 48% (green/400a48) |
+| `feedback/success/default` | #038844 (green/600) | #66BE81 (green/400) |
+| `feedback/success/surface` | #D0F9D9 (green/100) | #66BE81 16% (green/400a16) |
+| `feedback/warning/border` | #D07509 48% (amber/500a48) | #ED8D2E 48% (amber/400a48) |
+| `feedback/warning/default` | #D07509 (amber/500) | #ED8D2E (amber/400) |
+| `feedback/warning/surface` | #FEE8D7 (amber/100) | #ED8D2E 16% (amber/400a16) |
+| `state/disabled` | #F3F3F7 (gray/100) | #25262B (gray/900) |
+| `state/focus-ring` | #6551F8 (violet/600) | #999CFE (violet/400) |
+| `state/hover` | #919298 8% (gray/500a8) | #919298 16% (gray/500a16) |
+| `state/inactive` | #B6B7BD (gray/400) | #707177 (gray/600) |
+| `state/inactive-hover` | #919298 (gray/500) | #919298 (gray/500) |
+| `state/pressed` | #919298 16% (gray/500a16) | #919298 24% (gray/500a24) |
+| `inverse/brand` | #999CFE (violet/400) | #6551F8 (violet/600) |
+| `inverse/surface` | #151618 (gray/950) | #FFFFFF (common/100) |
+| `inverse/text` | #F9FAFE (gray/50) | #151618 (gray/950) |
+| `scrim` | #0C0C0E 48% (gray/980a48) | #0C0C0E 64% (gray/980a64) |
+| `fixed/black` | #000000 (common/0) | #000000 (common/0) |
+| `fixed/white` | #FFFFFF (common/100) | #FFFFFF (common/100) |
+| `accent/blue/solid` | #026CC3 (blue/600) | #63ACFB (blue/400) |
+| `accent/blue/surface` | #E1EEFE (blue/100) | #63ACFB 16% (blue/400a16) |
+| `accent/blue/text` | #015397 (blue/700) | #92C5FF (blue/300) |
+| `accent/green/solid` | #038844 (green/600) | #66BE81 (green/400) |
+| `accent/green/surface` | #D0F9D9 (green/100) | #66BE81 16% (green/400a16) |
+| `accent/green/text` | #046A34 (green/700) | #8DD4A0 (green/300) |
+| `accent/orange/solid` | #CA4C01 (orange/600) | #FB804E (orange/400) |
+| `accent/orange/surface` | #FFE7DE (orange/100) | #FB804E 16% (orange/400a16) |
+| `accent/orange/text` | #A13B03 (orange/700) | #FFA887 (orange/300) |
+| `accent/purple/solid` | #9236B5 (purple/600) | #C98AE5 (purple/400) |
+| `accent/purple/surface` | #F7E6FF (purple/100) | #C98AE5 16% (purple/400a16) |
+| `accent/purple/text` | #722290 (purple/700) | #DEA9F6 (purple/300) |
+| `accent/red/solid` | #D02C32 (red/600) | #F87E77 (red/400) |
+| `accent/red/surface` | #FEE7E4 (red/100) | #F87E77 16% (red/400a16) |
+| `accent/red/text` | #AD001A (red/700) | #FEA69E (red/300) |
+| `accent/teal/solid` | #02787D (teal/600) | #62B8BC (teal/400) |
+| `accent/teal/surface` | #C9F7F9 (teal/100) | #62B8BC 16% (teal/400a16) |
+| `accent/teal/text` | #005C60 (teal/700) | #88CFD3 (teal/300) |

@@ -10,11 +10,11 @@
 
 ## 행동 (버튼)
 
-- 한 화면 · 한 영역에서 가장 중요한 행동은 Button Solid · Primary로 하나를 두고, 나머지는 Outlined · Assistive · Text button으로 낮춘다. 선택지가 대등한 화면(예: 두 안 중 고르기)은 예외 **[일반]**
-- 모바일 하단 고정 행동은 Action area(Mobile = 버튼 L FILL). Web은 우측 정렬 M. 주요 행동은 항상 오른쪽 **[설명]**
-- 확인 다이얼로그(Popup) 액션은 보조 Outlined · 주요 Solid 2개 **[설명]**
+- 한 화면 · 한 영역에서 가장 중요한 행동은 Button Filled · Brand로 하나를 두고, 나머지는 Outline · Neutral · Text button으로 낮춘다. 선택지가 대등한 화면(예: 두 안 중 고르기)은 예외 **[일반]**
+- 모바일 하단 고정 행동은 Button bar(Mobile = 버튼 L FILL). Web은 우측 정렬 M. 주요 행동은 항상 오른쪽 **[설명]**
+- 확인 다이얼로그(Popup) 액션은 보조 Outline · 주요 Filled 2개 **[설명]**
 - 아이콘만 있는 행동은 Icon button. 터치 타깃 ≥ platform touch-target/min **[설명]**, 접근 가능한 이름(라벨)을 함께 정한다 **[일반]**
-- 파괴적 항목은 Menu 마지막 + status/negative **[설명]**
+- 파괴적 항목은 Menu 마지막 + feedback/danger/default **[설명]**
 
 ## 고르기
 
@@ -36,9 +36,9 @@
 
 ## 상태 표시
 
-- 읽기 전용 상태는 Content badge(Tone 5종 × Style Solid/Subtle) **[설명]**
+- 읽기 전용 상태는 Badge(Tone 5종 × Style Filled/Soft) **[설명]**
 - 점검 습관: 태그를 넣은 뒤 글자와 색이 같은 뜻으로 읽히는지 다시 읽는다 **[작업]** (1회 사례: 긍정 문구에 주의 색, 대기 문구에 긍정 색을 써서 뜻이 반대로 읽힌 태그를 고친 일)
-- Tone 이름(Positive · Cautionary · Negative · Info · Neutral)의 뜻대로 고르되, 어떤 상태를 어느 Tone에 둘지는 프로젝트에서 표로 정한다 **[운영]**
+- Tone 이름(Success · Warning · Danger · Info · Neutral)의 뜻대로 고르되, 어떤 상태를 어느 Tone에 둘지는 프로젝트에서 표로 정한다 **[운영]**
 - 색만으로 상태를 말하지 않는다. 글자 · 아이콘을 함께 **[일반]** → 「접근성」
 
 ## 알림 · 피드백
@@ -48,8 +48,8 @@
 | 끝난 결과를 짧게 알림(행동 없음) | Toast(2~3초) | [설명] |
 | 실행 취소 등 행동이 붙는 알림 | Snackbar(5초) | [설명] |
 | 화면 안에 머무는 안내 · 경고, 닫을 수 있음 | Alert | [설명] |
-| 본문 흐름 안의 설명 패널(키커 · 제목 · 본문) | Section message | [설명] |
-| 빈 상태 · 오류 화면 | Fallback view(Empty = 주요 액션 1개, Error = 다시 시도) | [설명] |
+| 본문 흐름 안의 설명 패널(Overline · 제목 · 본문) | Inline message | [설명] |
+| 빈 상태 · 오류 화면 | Empty state(Empty = 주요 액션 1개, Error = 다시 시도) | [설명] |
 | 크기를 아는 콘텐츠 대기 | Skeleton | [설명] |
 | 얼마나 남았는지 모르는 대기 | Loading | [설명] |
 | 진행률을 아는 대기 | Progress indicator | [설명] |
@@ -64,12 +64,12 @@
 
 ## 이동
 
-- 모바일 하단 탭은 Bottom navigation(탭 4개). 웹에서는 쓰지 않고 Top navigation 메뉴 **[설명]**
-- 다단계 흐름 위치 Progress tracker · 캐러셀 · 온보딩 위치 Pagination dots · 웹 목록 페이지 Pagination(모바일은 dots 또는 무한 스크롤) **[설명]**
+- 모바일 하단 탭은 Bottom bar(탭 4개). 웹에서는 쓰지 않고 Top bar 메뉴 **[설명]**
+- 다단계 흐름 위치 Stepper · 캐러셀 · 온보딩 위치 Pagination dots · 웹 목록 페이지 Pagination(모바일은 dots 또는 무한 스크롤) **[설명]**
 
 ## 목록 · 콘텐츠
 
-- 같은 구조가 반복되는 행(제목 · 캡션 · 앞 아바타 · 뒤 chevron/switch)은 List cell. 웹 데이터 표는 Table, 모바일에서는 Table 대신 List cell **[설명]**. 행 구조가 List cell 속성으로 표현되지 않으면 「카탈로그에 없는 것이 필요할 때」 절차를 따른다
+- 같은 구조가 반복되는 행(제목 · 캡션 · 앞 아바타 · 뒤 chevron/switch)은 List item. 웹 데이터 표는 Table, 모바일에서는 Table 대신 List item **[설명]**. 행 구조가 List item 속성으로 표현되지 않으면 「카탈로그에 없는 것이 필요할 때」 절차를 따른다
 - Card 사용과 카드 상자 금지는 `designer-profile.md` 「디자인 원칙」이 정본이다(여기서 다시 정하지 않는다)
 - 섹션 시작은 Section header, 섹션 · 목록 사이 구분은 Divider **[설명]**
 - 참여자 묶음 Avatar group(3개 초과 +N), 이미지 자리 Thumbnail **[설명]**
@@ -77,20 +77,20 @@
 ## 입력
 
 - 한 줄은 Text field(높이 = platform input/height), 여러 줄은 Text area(최소 높이 120 · 세로 리사이즈 · 글자 수), 검색은 Search field, 접어 둔 선택은 Select(필드 규격은 Text field와 같음) **[설명]**
-- platform input/height는 Text field · Select에만 적용한다. page/margin은 List cell 좌우 패딩 · Top navigation 좌우 마진 · Grid xs 마진에 적용한다 **[설명]**
+- platform input/height는 Text field · Select에만 적용한다. page/margin은 List item 좌우 패딩 · Top bar 좌우 마진 · Grid xs 마진에 적용한다 **[설명]**
 
 ## 접근성
 
 - 터치 타깃 ≥ platform touch-target/min(Icon button · Checkbox 래퍼 · Slider) **[설명]**
 - 아이콘만 있는 행동은 접근 가능한 이름을 `design_spec`에 적는다 **[일반]**
-- 본문 · 필수 정보에 대비가 낮은 보조 색(label/assistive · label/disable)을 쓰지 않는다 **[일반]** (리뷰어 디자이너 검수 기준과 같음)
+- 본문 · 필수 정보에 대비가 낮은 보조 색(text/hint · text/disabled)을 쓰지 않는다 **[일반]** (리뷰어 디자이너 검수 기준과 같음)
 - 상태는 색 + 글자 · 아이콘으로 **[일반]**
 
 ## 토큰 쓰는 법
 
 - 화면 색은 `iris/semantic`에 연결한다. `iris/atomic`은 semantic이 가리키는 원색 단계라 직접 연결하지 않는다 **[운영]**
-- 간격 `space/*` · 모서리 `radius/*` · 글자 `Iris/…` 스타일 · 그림자 `Iris/Elevation/…` **[운영]**
-- 투명한 색이 필요하면 투명도가 들어 있는 토큰(material/dimmer · background/transparent/* 등)에 연결한다. 연결된 색에 opacity만 따로 주면 다시 1로 돌아간 사례가 있어, 적용 뒤 다시 읽어 확인한다 **[작업]**
+- 간격 `space/*` · 모서리 `radius/*` · 글자 `Iris/…` 스타일 · 그림자 `Iris/elevation/1~4` **[운영]**
+- 투명한 색이 필요하면 투명도가 들어 있는 토큰(scrim · surface/glass · 원료 색의 투명 변형 등)에 연결한다. 연결된 색에 opacity만 따로 주면 다시 1로 돌아간 사례가 있어, 적용 뒤 다시 읽어 확인한다 **[작업]**
 - 화면 프레임에 플랫폼 모드를 지정한다 **[운영]**
 
 ## 카탈로그에 없는 것이 필요할 때
