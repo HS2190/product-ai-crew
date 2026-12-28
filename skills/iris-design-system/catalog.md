@@ -25,7 +25,7 @@
 | Button | Style = Filled/Outline · Tone = Brand/Neutral/Danger · Size = L/M/S · State = Default/Hover/Pressed/Focused/Disabled/Loading · Label `TEXT` · Show leading icon `BOOLEAN` · Leading icon `SWAP` · Show trailing icon `BOOLEAN` · Trailing icon `SWAP` | Hover: Filled Brand = brand/dark, Filled Neutral = fill/strong, Outline = fill/default. Focused: 포커스 링. Loading: 글자 자리 유지 + 가운데 스피너(L 20 · M 16 · S 16, 글자색), 누를 수 없음. 높이 고정 · 너비 자유 |
 | Text button | Tone = Brand/Neutral · Size = L/M/S · State = Default/Pressed/Disabled/Hover/Focused · Label `TEXT` | 컨테이너 없이 텍스트만으로 행동을 제시. Brand = text/brand Bold, Neutral = text/secondary Medium. Pressed = fill/default 배경 |
 | Chip | Style = Filled/Outline · Size = M/S · State = Default/Hover/Pressed/Focused/Selected/Disabled · Label `TEXT` | 높이 고정 · 너비 자유. Hover = state/hover, Pressed = state/pressed, Focused = 포커스 링. Selected: Filled = brand/default, Outline = fill/brand + border/brand-dark |
-| Icon button | Style = Filled/Outline/Ghost · Size = L/M/S · State = Default/Hover/Pressed/Focused/Disabled · Icon `SWAP` | Size L 48 · M 40 · S 32. Filled 아이콘 = fixed/white, Disabled 아이콘 = text/disabled. Hover = Filled brand/dark · 그 외 state/hover, Pressed = Filled brand/darker · 그 외 state/pressed. 터치 타깃은 platform touch-target/min 이상 |
+| Icon button | Style = Filled/Outline/Ghost · Size = L/M/S · State = Default/Hover/Pressed/Focused/Disabled · Icon `SWAP` | Size L 48 · M 40 · S 32. Filled 아이콘 = text/on-color, Disabled 아이콘 = text/disabled. Hover = Filled brand/dark · 그 외 state/hover, Pressed = Filled brand/darker · 그 외 state/pressed. 터치 타깃은 platform touch-target/min 이상 |
 | Button bar | Platform = Mobile/Web · Buttons = 1/2 | 화면 하단 고정 액션 영역. Mobile = 버튼 L FILL + 상단 라인 + safe-area 패딩 / Web = 우측 정렬 M. 주요 액션은 항상 오른쪽 |
 
 ### 콘텐츠 · 9
@@ -33,7 +33,7 @@
 | 컴포넌트 | 속성 | 규격 |
 |---|---|---|
 | Section header | Size = L/M · Trailing = None/Text button · Show description `BOOLEAN` · Title `TEXT` · Description `TEXT` · Action `TEXT` | Title(title/xs · body/l) + Description(body/s, text/tertiary) + 우측 Text button(선택) |
-| Badge | Tone = Neutral/Info/Success/Warning/Danger · Style = Filled/Soft · Label `TEXT` | 읽기 전용. Filled = feedback/* 배경, Soft = feedback/*/surface + feedback/* 글자 |
+| Badge | Tone = Neutral/Info/Success/Warning/Danger · Style = Filled/Soft · Label `TEXT` | 읽기 전용. Filled = feedback/*/solid 바탕 + text/on-color 글자, Soft = feedback/*/surface 바탕 + feedback/*/text 글자 |
 | Avatar | Size = XL/L/M/S · Type = Image/Initial · Initial `TEXT` | XL 64 · L 48 · M 40 · S 32. Initial = fill/brand + text/brand. 이미지는 인스턴스에서 채움 |
 | List item | Leading = None/Avatar/Icon · Trailing = None/Chevron/Switch/Checkbox · State = Default/Hover/Pressed/Disabled · Title `TEXT` · Caption `TEXT` · Leading icon `SWAP` | Hover = fill/subtle, Pressed = fill/default, Disabled = 글자 · 아이콘 text/disabled(Avatar 48%, 스위치 · 체크박스는 Disabled 변형). Icon = 40 칸 fill/default 바탕 + icon/20 text/secondary, Checkbox = 라벨 없는 상자. Trailing은 Chevron 이동 · Switch 설정 · Checkbox 여러 개 고르기 · None 정보. 좌우 패딩 = platform page/margin |
 | Card | Platform = Desktop/Mobile · State = Default/Hover · Title `TEXT` · Caption `TEXT` · Meta `TEXT` | Hover(Web) = elevation/2 그림자 + border/brand |
@@ -46,12 +46,12 @@
 
 | 컴포넌트 | 속성 | 규격 |
 |---|---|---|
-| Inline message | Tone = Neutral/Info/Success/Warning/Danger · Overline `TEXT` · Title `TEXT` · Body `TEXT` | 본문 메시지 패널. feedback/*/surface + feedback/*/border + Overline feedback/* |
-| Toast | Tone = Neutral/Info/Success/Danger/Warning · Message `TEXT` | 짧은 결과 알림(2~3초). Neutral = inverse, 나머지 = feedback/*. 그림자 elevation/3 |
-| Alert | Tone = Info/Neutral/Success/Warning/Danger · Title `TEXT` · Body `TEXT` | 인라인 알림. 배경 feedback/*/surface, 선 feedback/*/border, 아이콘 feedback/*. 닫기 가능 |
+| Inline message | Tone = Neutral/Info/Success/Warning/Danger · Overline `TEXT` · Title `TEXT` · Body `TEXT` | 본문 메시지 패널. feedback/*/surface + feedback/*/border, 아이콘 feedback/*/default, Overline 글자 feedback/*/text |
+| Toast | Tone = Neutral/Info/Success/Danger/Warning · Message `TEXT` | 짧은 결과 알림(2~3초). 아이콘 없음. Neutral = inverse/surface + inverse/text, 나머지 = feedback/*/solid 바탕 + text/on-color 글자. 그림자 elevation/3 |
+| Alert | Actions = 1/2 · Title `TEXT` · Body `TEXT` | 확인 대화상자. 너비 320 · 여백 20 · radius 16, surface/raised + elevation/4. 제목 title/xs text/default, 본문 body/s text/secondary. 버튼 1개(확인) 또는 2개(취소 + 주요). 페이지 안에 머무는 안내는 Inline message |
 | Snackbar | Action = None/Has · Message `TEXT` · Action label `TEXT` | 액션이 있는 하단 알림(5초). Toast와 달리 실행 취소 등 텍스트 액션 포함. inverse 토큰 + elevation/4 |
 | Empty state | Type = Empty/Error · Title `TEXT` · Body `TEXT` | 빈 상태 · 오류 상태 화면. 일러스트 자리 64 + Title(body/l) + Body + 액션 1개. Empty = 주요 액션, Error = 다시 시도 |
-| Notification badge | Type = Dot/Count · Count `TEXT` | Dot 8px / Count 18px(99+). feedback/danger/default. 아이콘 우상단 −2,−2 |
+| Notification badge | Type = Dot/Count · Count `TEXT` | Dot 8px / Count 18px(99+). feedback/danger/solid 바탕 + text/on-color 숫자. 아이콘 우상단 −2,−2 |
 
 ### 로딩 · 2
 
@@ -68,7 +68,7 @@
 | Bottom bar | Platform = iOS/Android · Selected = 1/2 | 하단 탭바 4개. iOS 49 + safe-area 34 = 83 / Android 80 + 인디케이터(fill/brand). 선택 = text/brand. 웹은 사용하지 않음(Top bar 메뉴) |
 | Tab | State = Default/Hover/Pressed/Focused/Selected/Disabled · Label `TEXT` | 언더라인 탭. Selected = text/default + brand/default 2px 인디케이터. Hover = state/hover, Pressed = state/pressed, Focused = 포커스 링, Disabled = text/disabled. 가로 나열 간격 space/16, 스크롤 가능 |
 | Progress indicator | Type = Linear/Circular · Value = 30/70 | 진행률(결정형). Linear 6px / Circular 40px 스트로크 4. track fill/strong, fill brand/default. 불확정 대기는 Loading |
-| Stepper | Current = 1/2/3 | 다단계 플로우 위치. 완료 = brand/default + 흰 check(icon/16), 현재 = brand/default + 번호, 예정 = 아웃라인. 3단계 기본, 코드에서 N단계 |
+| Stepper | Current = 1/2/3 | 다단계 플로우 위치. 완료 = brand/default + text/on-color check(icon/16), 현재 = brand/default + 번호, 예정 = 아웃라인. 3단계 기본, 코드에서 N단계 |
 | Pagination | Current = 1/3 | 웹 목록 페이지 이동. 36px 셀, 현재 = brand/default. 첫/끝 페이지에서 화살표 disable. 칸 Hover = state/hover, Focused = 그 칸에 포커스 링(변형 없이 코드). 모바일은 Pagination dots 또는 무한 스크롤 |
 | Pagination dots | Count = 3/5 · Current = 1/2 | 캐러셀 · 온보딩 위치. 현재 = 16×6 brand/default, 나머지 6×6 state/inactive |
 
@@ -78,7 +78,7 @@
 |---|---|---|
 | Tooltip | Placement = Top/Bottom/Left/Right · Label `TEXT` | 콜아웃 핀 · 짧은 보조 설명. inverse/surface + inverse/text |
 | Bottom sheet | Platform = iOS/Android · Title `TEXT` · Body `TEXT` | 상단 라디우스 = platform radius/sheet, 하단 패딩 = safe-area/bottom. 액션은 Button L 2개 FILL. 그림자 elevation/4 |
-| Popup | Title `TEXT` · Body `TEXT` | 확인 다이얼로그. surface/raised + elevation/4 그림자 + radius/xl. 액션 2개(보조 Outline · 주요 Filled) |
+| Popup | Title `TEXT` · Body `TEXT` | 자유 콘텐츠 모달(폼 · 상세). 확인만 받을 때는 Alert. surface/raised + elevation/4 그림자 + radius/xl. 액션 2개(보조 Outline · 주요 Filled) |
 | Popover | Placement = Top/Bottom/Left/Right · Title `TEXT` · Body `TEXT` | 요소에 붙는 리치 설명 · 온보딩 팁. Tooltip과 달리 제목 · 본문 · 액션 포함, 라이트 배경. 그림자 elevation/3 |
 | Menu | Items = 3 | 컨텍스트 메뉴. Menu item 3개를 조립하고 항목마다 상태를 인스턴스에서 고른다. 파괴적 항목은 마지막에 Tone=Danger. 그림자 elevation/3 |
 | Menu item | Tone = Default/Danger · State = Default/Hover/Selected/Disabled (Danger는 Selected 없음) · Label `TEXT` · Icon `SWAP` | 메뉴 한 줄, 높이 40 · 아이콘 16. Hover = state/hover, Selected = 오른쪽 check(icon/16 brand/default), Disabled = 글자 · 아이콘 text/disabled, Danger = 글자 · 아이콘 feedback/danger/default |
@@ -93,7 +93,7 @@
 | Select | State = Default/Hover/Open/Filled/Error/Disabled · Label `TEXT` · Value `TEXT` · Helper `TEXT` | 드롭다운 선택. 트리거는 Text field와 같은 필드 규격(높이 platform input/height) + chevron. Hover = border/translucent/hover. Open 상태에 메뉴(surface/raised + elevation/3) 포함 |
 | Switch | Value = On/Off · State = Enabled/Hover/Focused/Disabled | 토글. On = brand/default(Hover brand/dark), Off = state/inactive(Hover state/inactive-hover), Disabled = state/disabled. Focused = 트랙 전체에 포커스 링. 52×32, 노브 28 |
 | Checkbox | Value = Checked/Unchecked/Indeterminate · State = Enabled/Hover/Focused/Disabled · Label `TEXT` | 20px. Checked/Indeterminate = brand/default, Unchecked = border/translucent/default 1.5px, Disabled = state/disabled. Hover = 칠한 것 brand/dark · 빈 것 안쪽 state/hover, Focused = 상자에만 포커스 링. 터치 타깃은 인스턴스 래퍼에서 platform touch-target/min 확보 |
-| Radio | Value = Selected/Unselected · State = Enabled/Hover/Focused/Disabled · Label `TEXT` | 20px. Selected = brand/default + white dot 8. Hover = 칠한 것 brand/dark · 빈 것 안쪽 state/hover, Focused = 동그라미에만 포커스 링. 그룹은 세로 space/8 간격 |
+| Radio | Value = Selected/Unselected · State = Enabled/Hover/Focused/Disabled · Label `TEXT` | 20px. Selected = brand/default + text/on-color 점 8. Hover = 칠한 것 brand/dark · 빈 것 안쪽 state/hover, Focused = 동그라미에만 포커스 링. 그룹은 세로 space/8 간격 |
 | Segmented control | Count = 2/3 · Selected = 1/2/3 · State = Default/Focused/Disabled · Label 1 · 2 · 3 `TEXT` | 2~3개 상호 배타 보기 전환. 트랙 fill/default + 선택 세그먼트 surface/raised + elevation/1 그림자. Focused = 선택된 칸에 포커스 링, Disabled = 바탕 state/disabled + 글자 text/disabled. 선택 안 된 칸 Hover는 글자 text/secondary(변형 없이 코드) |
 | Slider | Value = 30/70 · State = Default/Hover/Focused/Disabled | 단일 값 슬라이더. 트랙 4px fill/strong, 채움 brand/default, 노브 24 흰색 + brand/default 2px 보더. Hover = 손잡이 둘레 40px fill/brand, Focused = 손잡이에 포커스 링. 터치 타깃 ≥ touch-target/min |
 | Filter button | State = Default/Active · Count = None/Has · Label `TEXT` · Count label `TEXT` | 필터 시트 · 메뉴를 여는 트리거. Active = fill/brand + border/brand-dark, 적용 개수 배지. 리스트 상단 가로 스크롤 그룹 |
@@ -117,18 +117,18 @@ search · close · chevron-down · chevron-up · chevron-left · chevron-right �
 
 ## 토큰
 
-### 색 · `iris/semantic` (Light · Dark, 77)
+### 색 · `iris/semantic` (Light · Dark, 88)
 
 이름 구조는 `분류/역할/정도`. 정도는 default · subtle · strong · dark · darker처럼 하는 일을 말하는 단어를 쓴다.
 
 | 분류 | 이름 |
 |---|---|
 | brand | default · dark · darker |
-| text | strong · default · secondary · tertiary · hint · disabled · brand |
+| text | strong · default · secondary · tertiary · hint · disabled · brand · on-color(색 바탕 위 글자 · 아이콘. 라이트 흰색 · 다크 gray/950) |
 | surface | default · subtle · raised · raised-subtle · glass · glass-subtle |
 | border | default · strong · subtle · contrast · translucent/default · translucent/strong · translucent/subtle · translucent/hover · brand · brand-dark |
 | fill | default · strong · subtle · brand |
-| feedback | success · warning · danger · info · neutral 각각 default · surface · border (danger만 dark · darker 추가) |
+| feedback | success · warning · danger · info · neutral 각각 default(아이콘 · 흰 바탕 위 글자) · solid(색으로 채운 바탕) · text(surface 위 글자) · surface · border (danger만 dark · darker 추가) |
 | state | hover · pressed · focus-ring · inactive · inactive-hover · disabled |
 | inverse | surface · text · brand |
 | scrim · fixed | scrim · fixed/white · fixed/black |
@@ -210,4 +210,4 @@ search · close · chevron-down · chevron-up · chevron-left · chevron-right �
 - 새 프로젝트 기본 규칙(운영 결정, 2026-12-08): `--iris-` + 토큰 경로에서 `/`를 `-`로. 예: `text/default` → `--iris-text-default`, `feedback/success/surface` → `--iris-feedback-success-surface`, `space/16` → `--iris-space-16`
 - 이전 프로젝트처럼 줄인 이름(`--bg-alt` 등)을 이미 쓰고 있으면 바꾸지 않고, 프로젝트 코드에 대응표(Figma 토큰 경로 ↔ CSS 변수)를 둔다
 - 모드(Light · Dark · 프로젝트 추가 모드)는 선택자로 나눈다
-- 아이리스 npm 패키지(`@hs2190.an/iris-*`)는 2026-12-24 기준 아직 옛 이름(0.2.0)이다. 새 이름 패키지가 나오기 전에는 Figma 이름을 기준으로 하고, 패키지를 쓰면 대응표를 둔다
+- 아이리스 npm 패키지(`@hs2190.an/iris-tokens` · `@hs2190.an/iris-react`)는 0.3.0(2026-12-28)부터 Figma와 같은 이름이다. 패키지를 쓰면 패키지 변수 이름을 그대로 쓴다: 색 `--iris-semantic-text-default`, 글자 `--iris-font-size-body-m`, 그림자 `--iris-elevation-3`, 움직임 `--iris-motion-duration-fast`. 0.2.0 이하 이름은 패키지 CHANGELOG 대응표로 옮긴다

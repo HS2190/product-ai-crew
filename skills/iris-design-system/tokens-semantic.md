@@ -1,6 +1,6 @@
 # 아이리스 색 토큰 값 · `iris/semantic`
 
-> 원본 라이브러리에서 읽은 실제 값(2026-12-24, 아이리스 자체 색 체계). 괄호는 가리키는 `iris/atomic` 원료 이름, 퍼센트는 불투명도. 원본이 바뀌면 다시 뽑는다.
+> 원본 라이브러리에서 읽은 실제 값(2026-12-28, 0.3.0 기준). 괄호는 가리키는 `iris/atomic` 원료 이름, 퍼센트는 불투명도. 원본이 바뀌면 다시 뽑는다.
 
 | 토큰 | Light | Dark |
 |---|---|---|
@@ -11,6 +11,7 @@
 | `text/default` | #151618 (gray/950) | #F9FAFE (gray/50) |
 | `text/disabled` | #B6B7BD (gray/400) | #54555A (gray/700) |
 | `text/hint` | #919298 (gray/500) | #919298 (gray/500) |
+| `text/on-color` | #FFFFFF (common/100) | #151618 (gray/950) |
 | `text/secondary` | #54555A (gray/700) | #E5E6EA (gray/200) |
 | `text/strong` | #000000 (common/0) | #FFFFFF (common/100) |
 | `text/tertiary` | #707177 (gray/600) | #B6B7BD (gray/400) |
@@ -38,19 +39,29 @@
 | `feedback/danger/dark` | #AD001A (red/700) | #E65B56 (red/500) |
 | `feedback/danger/darker` | #860011 (red/800) | #D02C32 (red/600) |
 | `feedback/danger/default` | #D02C32 (red/600) | #F87E77 (red/400) |
+| `feedback/danger/solid` | #D02C32 (red/600) | #F87E77 (red/400) |
 | `feedback/danger/surface` | #FEE7E4 (red/100) | #F87E77 16% (red/400a16) |
+| `feedback/danger/text` | #AD001A (red/700) | #F87E77 (red/400) |
 | `feedback/info/border` | #6551F8 48% (violet/600a48) | #999CFE 48% (violet/400a48) |
 | `feedback/info/default` | #6551F8 (violet/600) | #999CFE (violet/400) |
+| `feedback/info/solid` | #6551F8 (violet/600) | #999CFE (violet/400) |
 | `feedback/info/surface` | #E9EBFF (violet/100) | #999CFE 16% (violet/400a16) |
+| `feedback/info/text` | #5031D7 (violet/700) | #999CFE (violet/400) |
 | `feedback/neutral/border` | #919298 48% (gray/500a48) | #919298 48% (gray/500a48) |
 | `feedback/neutral/default` | #919298 (gray/500) | #919298 (gray/500) |
+| `feedback/neutral/solid` | #707177 (gray/600) | #919298 (gray/500) |
 | `feedback/neutral/surface` | #F3F3F7 (gray/100) | #919298 16% (gray/500a16) |
+| `feedback/neutral/text` | #54555A (gray/700) | #B6B7BD (gray/400) |
 | `feedback/success/border` | #038844 48% (green/600a48) | #66BE81 48% (green/400a48) |
 | `feedback/success/default` | #038844 (green/600) | #66BE81 (green/400) |
+| `feedback/success/solid` | #038844 (green/600) | #66BE81 (green/400) |
 | `feedback/success/surface` | #D0F9D9 (green/100) | #66BE81 16% (green/400a16) |
+| `feedback/success/text` | #046A34 (green/700) | #66BE81 (green/400) |
 | `feedback/warning/border` | #D07509 48% (amber/500a48) | #ED8D2E 48% (amber/400a48) |
 | `feedback/warning/default` | #D07509 (amber/500) | #ED8D2E (amber/400) |
+| `feedback/warning/solid` | #AE6105 (amber/600) | #ED8D2E (amber/400) |
 | `feedback/warning/surface` | #FEE8D7 (amber/100) | #ED8D2E 16% (amber/400a16) |
+| `feedback/warning/text` | #8A4B00 (amber/700) | #ED8D2E (amber/400) |
 | `state/disabled` | #F3F3F7 (gray/100) | #25262B (gray/900) |
 | `state/focus-ring` | #6551F8 (violet/600) | #999CFE (violet/400) |
 | `state/hover` | #919298 8% (gray/500a8) | #919298 16% (gray/500a16) |

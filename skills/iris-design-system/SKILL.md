@@ -19,7 +19,7 @@ description: 아이리스(Iris) 디자인 시스템 — 컴포넌트 49종 · �
 | 파일 | 내용 | 언제 읽나 |
 |---|---|---|
 | [catalog.md](catalog.md) | 컴포넌트 속성 · 규격, 아이콘, 토큰 값, CSS 변수 이름 | 그리기 전 매번 (어떤 부품 · 토큰이 있는지) |
-| [tokens-semantic.md](tokens-semantic.md) | 색 토큰 77개의 Light · Dark 실제 값 | 색 값 · 대비를 확인할 때 |
+| [tokens-semantic.md](tokens-semantic.md) | 색 토큰 88개의 Light · Dark 실제 값 | 색 값 · 대비를 확인할 때 |
 | [selection-guide.md](selection-guide.md) | 같은 일을 하는 부품 중 무엇을 쓰나, 토큰 쓰는 법, 새 요소가 필요할 때 | 부품을 고를 때 · 검수할 때 |
 
 ## 쓰는 순서
