@@ -211,3 +211,4 @@ search · close · chevron-down · chevron-up · chevron-left · chevron-right �
 - 이전 프로젝트처럼 줄인 이름(`--bg-alt` 등)을 이미 쓰고 있으면 바꾸지 않고, 프로젝트 코드에 대응표(Figma 토큰 경로 ↔ CSS 변수)를 둔다
 - 모드(Light · Dark · 프로젝트 추가 모드)는 선택자로 나눈다
 - 아이리스 npm 패키지(`@hs2190.an/iris-tokens` · `@hs2190.an/iris-react`)는 0.3.0(2026-12-28)부터 Figma와 같은 이름이다. 패키지를 쓰면 패키지 변수 이름을 그대로 쓴다: 색 `--iris-semantic-text-default`, 글자 `--iris-font-size-body-m`, 그림자 `--iris-elevation-3`, 움직임 `--iris-motion-duration-fast`. 0.2.0 이하 이름은 패키지 CHANGELOG 대응표로 옮긴다
+- 0.4.0(2026-12-28)부터 `Button`의 기본 `type`은 `"button"`이다. 폼을 보내는 버튼에는 `type="submit"`을 직접 단다. 0.4.0에서 바뀐 동작(키보드 · 화면 읽기 프로그램)은 selection-guide.md 「접근성」

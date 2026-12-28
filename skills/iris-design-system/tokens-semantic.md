@@ -1,11 +1,11 @@
 # 아이리스 색 토큰 값 · `iris/semantic`
 
-> 원본 라이브러리에서 읽은 실제 값(2026-12-28, 0.3.0 기준). 괄호는 가리키는 `iris/atomic` 원료 이름, 퍼센트는 불투명도. 원본이 바뀌면 다시 뽑는다.
+> 원본 라이브러리에서 읽은 실제 값(2026-12-28, 0.4.0 기준). 괄호는 가리키는 `iris/atomic` 원료 이름, 퍼센트는 불투명도. 원본이 바뀌면 다시 뽑는다.
 
 | 토큰 | Light | Dark |
 |---|---|---|
-| `brand/dark` | #5031D7 (violet/700) | #7E7BFE (violet/500) |
-| `brand/darker` | #3D1DAD (violet/800) | #6551F8 (violet/600) |
+| `brand/dark` | #5031D7 (violet/700) | #B5BAFF (violet/300) |
+| `brand/darker` | #3D1DAD (violet/800) | #D2D6FF (violet/200) |
 | `brand/default` | #6551F8 (violet/600) | #999CFE (violet/400) |
 | `text/brand` | #6551F8 (violet/600) | #999CFE (violet/400) |
 | `text/default` | #151618 (gray/950) | #F9FAFE (gray/50) |
@@ -36,8 +36,8 @@
 | `fill/strong` | #919298 16% (gray/500a16) | #919298 32% (gray/500a32) |
 | `fill/subtle` | #919298 4% (gray/500a4) | #919298 12% (gray/500a12) |
 | `feedback/danger/border` | #D02C32 48% (red/600a48) | #F87E77 48% (red/400a48) |
-| `feedback/danger/dark` | #AD001A (red/700) | #E65B56 (red/500) |
-| `feedback/danger/darker` | #860011 (red/800) | #D02C32 (red/600) |
+| `feedback/danger/dark` | #AD001A (red/700) | #FEA69E (red/300) |
+| `feedback/danger/darker` | #860011 (red/800) | #FFCBC5 (red/200) |
 | `feedback/danger/default` | #D02C32 (red/600) | #F87E77 (red/400) |
 | `feedback/danger/solid` | #D02C32 (red/600) | #F87E77 (red/400) |
 | `feedback/danger/surface` | #FEE7E4 (red/100) | #F87E77 16% (red/400a16) |
