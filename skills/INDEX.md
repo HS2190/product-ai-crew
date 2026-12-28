@@ -31,7 +31,7 @@
 | **figma-qa** | Figma 시안 자동 점검 — 잘림 · 텍스트 넘침 · 겹침 · 섹션 밖 배치 · 변수에 연결 안 된 색 · 직접 그린 컴포넌트 · 한쪽 색 띠 · 옛 컴포넌트 · 임시 문구를 스크립트로 찾아 고친 뒤 보고. | ● | `skills/figma-qa` |
 | **frontend-slides** | Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. | ● | `skills/frontend-slides` |
 | **guizang-ppt** ⚠️`name: guizang-ppt-skill` | 生成横向翻页网页 PPT（单 HTML 文件），含 WebGL 背景、章节幕封、数据大字报、图片网格等模板。提供两种风格：① "电子杂志 × 电子墨水"（衬线 + 流体背景 + 暖色） ② "瑞士国际主义"（无衬线 + 网格点阵 + IKB/柠檬黄/柠檬绿/安全橙高亮）。当用户需要制作分享 / 演讲 / 发布会风格的… | ● | `skills/guizang-ppt` |
-| **iris-design-system** | 아이리스(Iris) 디자인 시스템 — 컴포넌트 48종 · 아이콘 72종 · 토큰(색 · 간격 · 모서리 · 글자 · 그림자 · 플랫폼) 카탈로그와 "같은 일을 하는 부품 중 무엇을 쓰나" 선택 가이드. | ● | `skills/iris-design-system` |
+| **iris-design-system** | 아이리스(Iris) 디자인 시스템 — 컴포넌트 49종 · 아이콘 72종 · 토큰(색 · 간격 · 모서리 · 글자 · 그림자 · 플랫폼) 카탈로그와 "같은 일을 하는 부품 중 무엇을 쓰나" 선택 가이드. | ● | `skills/iris-design-system` |
 | **ppt-master** | AI-driven multi-format SVG content generation system. | ● | `skills/ppt-master` |
 | **practice-notes** | 크루 실무 지식 모음 — 역할별 체크리스트(리서치 · 기획 · UX 라이팅 · 디자인 · 구현 · QA · 검수에서 실제로 자주 깨지는 지점)와 주제별 개념 문서(크기 · 단위, 글자, 상태 설계, 흐름 · 구조, 컴포넌트 이름사전, 플랫폼, API · HTTP · 캐시, 테스트 설계… | ● | `skills/practice-notes` |
 | **presentation-deck** | Structure compelling design presentations for stakeholders, reviews, and showcases. | ● | `skills/presentation-deck` |
